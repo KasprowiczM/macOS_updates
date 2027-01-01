@@ -1,0 +1,40 @@
+# ============================================================
+# config/vendor_feeds.txt — vendor truth for internet apps (v1.5.0)
+# Format: App Name|kind|feed_url|arg|artifact|allowed_host
+#   kind: sparkle | json | yml | kv
+#   arg:  sparkle -> comma channels or '-' ; json -> selector name ; yml -> '-' ; kv -> productinfo prefix
+#   artifact: zip | dmg | tar.gz | -   ('-' = verify only, never install from vendor)
+#   allowed_host: exact download host, '-' when artifact is '-'
+# The feed is the source of truth; a Homebrew cask may only confirm "behind".
+# URLs mirror each cask's livecheck block (verified 2026-09-23).
+# ============================================================
+ChatGPT / Codex|sparkle|https://persistent.oaistatic.com/codex-app-prod/appcast.xml|-|zip|persistent.oaistatic.com
+Claude|json|https://downloads.claude.ai/releases/darwin/universal/RELEASES.json|claude_releases|zip|downloads.claude.ai
+Grok Build|json|https://api2.cursor.sh/updates/api/update/darwin-arm64/cursor/0.0.0/stable|cursor_update|zip|downloads.cursor.com
+Warp|json|https://releases.warp.dev/channel_versions.json|warp_channels|-|-
+Antigravity|yml|https://antigravity-hub-auto-updater-974169037036.us-central1.run.app/manifest/latest-arm64-mac.yml|-|zip|storage.googleapis.com
+Antigravity IDE|json|https://antigravity-ide-auto-updater-974169037036.us-central1.run.app/api/update/darwin-arm64/stable/latest|antigravity_ide|zip|edgedl.me.gvt1.com
+OpenCode|yml|https://opencode.ai/update/api/latest/desktop/opencode/latest-mac.yml|-|zip|opencode.ai
+Proton Drive|json|https://proton.me/download/drive/macos/version.json|proton_releases|dmg|proton.me
+Proton Mail|json|https://proton.me/download/mail/macos/version.json|proton_releases|dmg|proton.me
+Docker Desktop|json|https://desktop.docker.com/mac/main/arm64/appcast.json|docker_appcast|dmg|desktop.docker.com
+Open Design|json|https://releases.open-design.ai/stable/latest/metadata.json|open_design_metadata|-|-
+HyperFrames|json|https://static.heygen.ai/hyperframes-oss/desktop/latest.json|hyperframes_latest|zip|static.heygen.ai
+Superset|yml|https://github.com/paradevai/paradev/releases/latest/download/latest-mac.yml|-|zip|github.com,release-assets.githubusercontent.com,objects.githubusercontent.com
+# DeepSeek Harness: the app's own electron-updater feed (Resources/app-update.yml: generic provider, channel
+# "stable" -> stable-mac.yml since 0.4.0; vendor_feeds.sh also reads channel dynamically from app-update.yml).
+# The feed lists the arm64 zip with a sha512; direct install verifies it plus bundle ID and Team ID.
+DeepSeek Harness|yml|https://download.deepseek.com/dsh-desk/feeds/mac-arm64/stable-mac.yml|-|zip|download.deepseek.com
+# Grok Bot (Cursor "sand" product): the endpoint compiled into the app (api2.cursor.sh/updates, stable -> "sand");
+# 0.0.0 always returns the newest build as {"url","name"}.
+Grok Bot|json|https://api2.cursor.sh/updates/api/update/darwin-arm64/sand/0.0.0/stable|cursor_update|-|-
+Remote Desktop Manager|kv|https://devolutions.net/productinfo.htm|RDMMacbin|dmg|cdn.devolutions.net
+# First-party Sparkle / vendor JSON feeds preferred over secondary Homebrew casks (2027-01-01):
+Brave Browser|sparkle|https://updates.bravesoftware.com/sparkle/Brave-Browser/stable-arm64/appcast.xml|-|dmg|updates-cdn.bravesoftware.com
+Perplexity|sparkle|https://macos-download.perplexity.ai/appcast-apple-silicon.xml|-|dmg|macos-download.perplexity.ai
+ProtonVPN|sparkle|https://protonvpn.com/download/macos/updates/v5/sparkle.xml|-|dmg|vpn.protondownload.com
+iTerm|sparkle|https://iterm2.com/appcasts/final_modern.xml|-|zip|iterm2.com
+AppCleaner|sparkle|https://freemacsoft.net/appcleaner/updates.xml|-|zip|freemacsoft.net,github.com,objects.githubusercontent.com,release-assets.githubusercontent.com
+Obsidian|json|https://raw.githubusercontent.com/obsidianmd/obsidian-releases/master/desktop-releases.json|obsidian_releases|dmg|github.com,objects.githubusercontent.com,release-assets.githubusercontent.com
+LM Studio|json|https://versions-prod.lmstudio.ai/update/darwin/arm64/0.0.0|lmstudio_releases|dmg|installers.lmstudio.ai
+zoom.us|json|https://zoom.us/rest/download?os=mac|zoom_download|-|-
